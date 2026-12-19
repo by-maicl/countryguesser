@@ -1,0 +1,28 @@
+@use '../base/variables' as *;
+
+.countries {
+    padding-left: 20%;
+    padding-right: 20%;
+
+    &__search {
+        width: 100%;
+        display: flex;
+        gap: 8px;
+    }
+
+    &__input {
+        width: 100%;
+    }
+
+    &__search-buttons {
+        display: flex;
+        gap: 4px;
+    }
+
+    &__wrapp {
+        display: grid;
+        grid-template-columns: repeat(5, auto);
+        gap: 12px;
+        margin-top: 16px;
+    }
+}

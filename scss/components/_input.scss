@@ -1,0 +1,15 @@
+@use '../base/variables' as *;
+
+.input {
+    padding: 12px 20px;
+    border-radius: 16px;
+    background-color: $bg-surface;
+    outline: none;
+
+    font-size: 16px;
+    color: $text-primary;
+
+    &:focus {
+        outline: 1px solid $green-primary;
+    }
+}

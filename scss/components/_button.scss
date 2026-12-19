@@ -1,0 +1,32 @@
+@use '../base/variables' as *;
+
+.button {
+    background-color: $green-primary;
+    padding: 12px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba($green-muted, 0.5);
+
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    font-size: 16px;
+    font-weight: 500;
+    color: $text-primary;
+
+    &:hover {
+        background-color: $green-hover;
+    }
+
+    &:disabled {
+        background-color: $green-muted;
+        color: rgba($text-primary, 0.7);
+        cursor: not-allowed;
+    }
+
+    &.secondary {
+        background-color: transparent;
+        border: 2px solid $green-primary;
+        color: $green-primary;
+        font-weight: 600;
+    }
+}

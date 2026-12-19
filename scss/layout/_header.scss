@@ -1,0 +1,43 @@
+@use '../base/variables' as *;
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 10%;
+
+    &__logo {
+        img {
+            width: 50px;
+        }
+
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        color: $text-primary;
+        font-weight: 500;
+        font-size: 24px;
+    }
+
+    & ul {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+
+        color: $text-primary;
+        font-size: 16px;
+        letter-spacing: 5%;
+
+        & li.active {
+            padding-bottom: 5px;
+            border-bottom: 1px solid $text-primary;
+        }
+
+        & li:hover {
+            color: $text-secondary;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+    }
+}

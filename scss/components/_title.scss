@@ -1,0 +1,7 @@
+@use '../base/variables' as *;
+
+.title {
+    font-size: 32px;
+    font-weight: 500;
+    color: $text-primary;
+}
