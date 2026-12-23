@@ -13,22 +13,31 @@ const url = `https://api.restcountries.com/countries/v5?response_fields=${urlFie
 const headers = { headers: { 'Authorization': 'Bearer rc_live_ece00a1c71ae47c790d9ba7735a6d713' } };
 
 export async function fetchCountries() {
-    let responceArr = [];
+    const limit = 100;
+    let offset = 0;
+    let data = [];
 
-    for (let i = 0; i < 3; i++) {
-        const responce = await fetch(`${url}&limit=100&offset=${100 * i}`, headers);
+    while (true) {
+        const responce = await fetch(
+            `${url}&limit=${limit}&offset=${offset}`,
+            headers
+        );
 
         if (!responce.ok) {
             throw new Error(`Api error: ${responce.status}`);
         }
 
-        responceArr.push(responce);
+        const countries = await responce.json();
+        data.push(...countries.data.objects);
+
+        if (countries.data.objects.length < limit) {
+            break;
+        }
+
+        offset += limit;
     }
 
-    const result = responceArr.flat();
-    const data = await result.json()
-
-    return data.data.objects.map(country => ({
+    return data.map(country => ({
         code: country.codes.alpha_2,
         name: country.names.common,
         flag: country.flag.url_png || '../../assets/noimage.png',

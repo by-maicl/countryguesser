@@ -5,7 +5,7 @@ const CASHE_TIME = 24 * 60 * 60 * 1000;
 
 let countries = [];
 
-export function loadCountries() {
+export async function loadCountries() {
     const savedData = localStorage.getItem(STORAGE_KEY);
 
     if (savedData) {
@@ -20,19 +20,17 @@ export function loadCountries() {
     }
 
     try {
-        fetchCountries()
-            .then(countriesData => {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(
-                    {
-                        timestamp: Date.now(),
-                        data: countriesData
-                    }
-                ));
-                
-                countries = countriesData;
-                return countries;
+        const countriesData = await fetchCountries();
+        
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(
+            {
+                timestamp: Date.now(),
+                data: countriesData
             }
-            );
+        ));
+
+        countries = countriesData;
+        return countries;
     } catch (error) {
         console.error(error);
     }

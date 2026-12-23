@@ -1,10 +1,13 @@
-import { showCountryCard } from './components/countryCard.js';
 import { loadCountries } from './data/countriesData.js';
 
-import { fetchCountries } from './api/countriesApi.js';
+import { initCountriesPage } from './pages/countries.js';
 
-const cardsWrapp = document.querySelector('#countriesWrapp')
+loadCountries();
 
-// loadCountries();
+async function init() {
+    const countries = await loadCountries();
 
-fetchCountries().then(data => console.log(data));
+    initCountriesPage(countries);
+}
+
+init();

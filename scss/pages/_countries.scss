@@ -21,8 +21,20 @@
 
     &__wrapp {
         display: grid;
-        grid-template-columns: repeat(5, auto);
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 12px;
         margin-top: 16px;
+    }
+
+    &__error {
+        background-color: $bg-surface;
+        padding: 12px 20px;
+        border-radius: 16px;
+        border: 1px solid rgba($green-muted, 0.5);
+
+        color: $color-error;
+        font-size: 16px;
+        font-weight: 500;
+        text-align: center;
     }
 }
