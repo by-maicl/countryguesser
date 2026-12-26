@@ -23,10 +23,13 @@
         cursor: not-allowed;
     }
 
-    &.secondary {
+    &--secondary {
         background-color: transparent;
         border: 2px solid $green-primary;
         color: $green-primary;
-        font-weight: 600;
+
+        &:hover {
+            color: $text-primary;
+        }
     }
 }

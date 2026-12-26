@@ -1,40 +1,19 @@
 import { showCountryCard } from "../components/countryCard.js";
+import { showSearchResult } from "../components/searchCountry.js";
+import { showSortResult } from "../components/sortCountries.js";
 
-const cardsWrapp = document.querySelector('#countriesWrapp')
-const countriesInput = document.querySelector('#countriesSearchInput');
+const cardsWrapp = document.querySelector('#countriesWrapp');
 
 export function initCountriesPage(countries) {
     showCountriesCards(countries);
     showSearchResult(countries);
+    showSortResult(countries);
 }
 
-function showCountriesCards(countries) {
-    cardsWrapp.innerHTML = '';
+export function showCountriesCards(countries) {
+    cardsWrapp.replaceChildren();
 
     countries.forEach(country => {
         cardsWrapp.appendChild(showCountryCard(country));
     });
 }
-
-function searchCountry(countries, query) {
-    const q = query.trim().toLowerCase();
-
-    return countries.filter((country) => country.name.toLowerCase().includes(q));
-}
-
-function showSearchResult(countries) {
-    countriesInput.addEventListener('input', () => {
-        const result = searchCountry(countries, countriesInput.value);
-
-        if (result.length > 0) {
-            showCountriesCards(result);
-            return;
-        }
-
-        cardsWrapp.innerHTML = '<p class="countries__error">Нічого не знайдено</p>'
-    });
-}
-
-// function sortCountries(countries, type) {
-//     return countries.sort()
-// }

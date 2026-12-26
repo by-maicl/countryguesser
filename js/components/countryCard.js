@@ -1,15 +1,4 @@
-function createIcon(name) {
-    const icon = document.createElement('i');
-    icon.classList.add('fa-solid', `fa-${name}`);
-
-    return icon;
-}
-
-const icons = {
-    city: () => createIcon('star'),
-    population: () => createIcon('user-group'),
-    area: () => createIcon('expand')
-};
+import { icons } from "./icons.js";
 
 export function showCountryCard(country) {
     const card = document.createElement('div');

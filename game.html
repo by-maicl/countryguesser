@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ua">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+    <script src="https://kit.fontawesome.com/20e02f2fbf.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="scss/main.css">
+    <title>Вгадай країну</title>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__logo">
+            <img src="assets/logo.png" alt="Logo">
+            <span>Country guesser</span>
+        </div>
+
+        <nav class="header__nav">
+            <ul>
+                <li><a href="/">Головна</a></li>
+                <li><a href="./countries.html">Країни</a></li>
+                <li class="active"><a href="#">Гра</a></li>
+            </ul>
+        </nav>
+
+        <button class="button" onclick="self.location='game.html'">Почати грати</button>
+    </header>
+
+    <main>
+        <section class="gamemode section">
+            <div class="gamemode__modes">
+                <button class="button">Країни по прапорам</button>
+                <button class="button button--secondary">Країни по столицям</button>
+            </div>
+            <div class="gamemode__record"><i class="fa-solid fa-crown"></i>100</div>
+        </section>
+
+        <section class="game section">
+            <p class="game__question" id="gameQuestion"></p>
+            <div class="game__answers" id="gameAnswersWrapp"></div>
+        </section>
+    </main>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>

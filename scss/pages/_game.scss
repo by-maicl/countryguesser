@@ -1,0 +1,45 @@
+@use '../base/variables' as *;
+
+.gamemode {
+    display: flex;
+    justify-content: space-between;
+
+    &__modes {
+        display: flex;
+        gap: 4px;
+    }
+
+    &__record {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        color: $color-warning;
+        font-size: 20px;
+        font-weight: 500;
+    }
+}
+
+.game {
+    &__question {
+        text-align: center;
+        color: $text-primary;
+        font-size: 24px;
+    }
+
+    &__answers {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    &__answer {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+}

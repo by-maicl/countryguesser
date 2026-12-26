@@ -1,7 +1,7 @@
 import { fetchCountries } from "../api/countriesApi.js";
 
 const STORAGE_KEY = 'countries';
-const CASHE_TIME = 24 * 60 * 60 * 1000;
+const CASHE_TIME = 7 * 24 * 60 * 60 * 1000;
 
 let countries = [];
 
@@ -21,7 +21,7 @@ export async function loadCountries() {
 
     try {
         const countriesData = await fetchCountries();
-        
+
         localStorage.setItem(STORAGE_KEY, JSON.stringify(
             {
                 timestamp: Date.now(),
