@@ -1,8 +1,4 @@
 function generateQuestion(countries) {
-    if (countries.length) {
-        console.error('массив пуст')
-    }
-
     const randNum = Math.floor(Math.random() * countries.length);
 
     return {
@@ -39,7 +35,7 @@ function generateAnswers(countries, question) {
     return answers;
 }
 
-export function generateQuiz(questionsCount, countries) {
+export function generateQuiz(countries, questionsCount) {
     const quiz = []
 
     for (let i = 0; i < questionsCount; i++) {
@@ -47,8 +43,8 @@ export function generateQuiz(questionsCount, countries) {
         const answers = generateAnswers(countries, question);
 
         quiz.push({
-            question: question,
-            answers: answers
+            question: question.name,
+            answers
         });
     }
 
