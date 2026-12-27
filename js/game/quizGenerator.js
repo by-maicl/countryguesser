@@ -1,3 +1,5 @@
+import { shuffleAnswers } from "./gameManager.js";
+
 function generateQuestion(countries) {
     const randNum = Math.floor(Math.random() * countries.length);
 
@@ -32,7 +34,7 @@ function generateAnswers(countries, question) {
         }
     }
 
-    return answers;
+    return shuffleAnswers(answers);
 }
 
 export function generateQuiz(countries, questionsCount) {

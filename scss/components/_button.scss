@@ -24,12 +24,7 @@
     }
 
     &--secondary {
-        background-color: transparent;
-        border: 2px solid $green-primary;
-        color: $green-primary;
-
-        &:hover {
-            color: $text-primary;
-        }
+        background-color: $bg-surface;
+        font-weight: 400;
     }
 }

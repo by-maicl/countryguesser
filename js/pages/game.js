@@ -1,54 +1,31 @@
+import { checkAnswer } from "../game/gameManager.js";
+import { showQuiz } from "../game/gameUI.js";
+import { chooseOption, returnToMenu } from "../game/menu/mainMenu.js";
 import { generateQuiz } from "../game/quizGenerator.js";
 
-const questionText = document.querySelector('#gameQuestion');
-const answersWrapp = document.querySelector('#gameAnswersWrapp');
-
-let currentQuestionIndex;
-
 export function initGame(countries) {
+    chooseOption();
+    returnToMenu();
+
     const quiz = generateQuiz(countries, 5);
 
-    currentQuestionIndex = 0;
-    showQuiz(quiz);
-}
+    let currentQuestionIndex = 0;
 
-function showQuestion(question) {
-    questionText.textContent = question;
-}
+    function handleAnswer(answer, answerBlock) {
+        const isCorrect = checkAnswer(answer, answerBlock);
 
-function showAnswers(answers, quiz) {
-    answersWrapp.replaceChildren();
+        if (isCorrect) {
+            setTimeout(() => {
+                currentQuestionIndex++;
 
-    for (const answer of answers) {
-        const answerBlock = document.createElement('div');
-        answerBlock.classList.add('country-card', 'game__answer');
-
-        answerBlock.style.backgroundImage = `url(${answer.flag})`;
-        answerBlock.dataset.name = answer.name;
-
-        answerBlock.addEventListener('click', () => {
-            if (answer.isTrue) {
-                nextQuestion(quiz);
-            }
-        })
-
-        answersWrapp.append(answerBlock);
+                if (currentQuestionIndex < quiz.length) {
+                    showQuiz(quiz, currentQuestionIndex, handleAnswer);
+                } else {
+                    alert('Конец');
+                }
+            }, 1000);
+        }
     }
-}
 
-function showQuiz(quiz) {
-    const currentQuiz = quiz[currentQuestionIndex];
-
-    showQuestion(currentQuiz.question);
-    showAnswers(currentQuiz.answers, quiz);
-}
-
-function nextQuestion(quiz) {
-    currentQuestionIndex++;
-
-    if (currentQuestionIndex < quiz.length) {
-        showQuiz(quiz);
-    } else {
-        alert('Конец');
-    }
+    showQuiz(quiz, currentQuestionIndex, handleAnswer);
 }
