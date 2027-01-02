@@ -270,4 +270,30 @@ body {
 }
 .game__skip-btn {
   margin-top: 12px;
+}
+
+.gameOver {
+  display: none;
+}
+.gameOver.active {
+  display: block;
+}
+.gameOver__title {
+  text-align: center;
+}
+.gameOver__stats {
+  display: flex;
+  gap: 24px;
+  color: #E8EEE9;
+}
+.gameOver__results {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: end;
+}
+.gameOver__results--names {
+  color: #91A197;
+  text-align: start;
 }/*# sourceMappingURL=main.css.map */

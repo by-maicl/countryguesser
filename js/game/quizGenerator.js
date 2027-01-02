@@ -1,16 +1,19 @@
 import { shuffleAnswers } from "./gameManager.js";
+import { getCurrentLevel } from "./levels.js";
 
-function generateQuestion(countries) {
-    const randNum = Math.floor(Math.random() * countries.length);
+function generateQuestion(countries, level) {
+    const countriesFiltered = countries.filter(country => level.region.includes(country.region));
+
+    const randNum = Math.floor(Math.random() * countriesFiltered.length);
 
     return {
-        name: countries[randNum].name,
-        flag: countries[randNum].flag,
+        name: countriesFiltered[randNum].name,
+        flag: countriesFiltered[randNum].flag,
         isTrue: true
     };
 }
 
-function generateAnswers(countries, question) {
+function generateAnswers(countries, question, level) {
     const answers = [];
     answers.push({
         name: question.name,
@@ -18,15 +21,17 @@ function generateAnswers(countries, question) {
         isTrue: question.isTrue
     });
 
+    const countriesFiltered = countries.filter(country => level.region.includes(country.region));
+
     let i = 0;
 
     while (i < 3) {
-        const randNum = Math.floor(Math.random() * 255);
+        const randNum = Math.floor(Math.random() * countriesFiltered.length);
 
-        if (!answers.find(el => el.name === countries[randNum].name)) {
+        if (!answers.find(el => el.name === countriesFiltered[randNum].name)) {
             answers.push({
-                name: countries[randNum].name,
-                flag: countries[randNum].flag,
+                name: countriesFiltered[randNum].name,
+                flag: countriesFiltered[randNum].flag,
                 isTrue: false
             });
 
@@ -41,8 +46,11 @@ export function generateQuiz(countries, questionsCount) {
     const quiz = []
 
     for (let i = 0; i < questionsCount; i++) {
-        const question = generateQuestion(countries);
-        const answers = generateAnswers(countries, question);
+        const currentLevel = getCurrentLevel(i + 1, questionsCount);
+        console.log(currentLevel.name);
+
+        const question = generateQuestion(countries, currentLevel);
+        const answers = generateAnswers(countries, question, currentLevel);
 
         quiz.push({
             question: question.name,

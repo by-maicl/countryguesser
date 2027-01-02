@@ -1,4 +1,4 @@
-@use '../base/variables' as *;
+@use "../base/variables" as *;
 
 .gamemode {
     display: none;
@@ -89,5 +89,38 @@
 
     &__skip-btn {
         margin-top: 12px;
+    }
+}
+
+.gameOver {
+    display: none;
+
+    &.active {
+        display: block;
+    }
+
+    &__title {
+        text-align: center;
+    }
+
+    &__stats {
+        display: flex;
+        gap: 24px;
+
+        color: $text-primary;
+    }
+
+    &__results {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        text-align: end;
+
+        &--names {
+            color: $text-secondary;
+            text-align: start;
+        }
     }
 }

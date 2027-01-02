@@ -1,13 +1,13 @@
 import { checkAnswer } from "../game/gameManager.js";
 import { showQuiz } from "../game/gameUI.js";
-import { chooseOption, returnToMenu } from "../game/menu/mainMenu.js";
+import { chooseOption, gameOver, returnToMenu } from "../game/menu/mainMenu.js";
 import { generateQuiz } from "../game/quizGenerator.js";
 
 export function initGame(countries) {
     chooseOption();
     returnToMenu();
 
-    const quiz = generateQuiz(countries, 5);
+    const quiz = generateQuiz(countries, 15);
 
     let currentQuestionIndex = 0;
 
@@ -21,7 +21,7 @@ export function initGame(countries) {
                 if (currentQuestionIndex < quiz.length) {
                     showQuiz(quiz, currentQuestionIndex, handleAnswer);
                 } else {
-                    alert('Конец');
+                    gameOver();
                 }
             }, 1000);
         }

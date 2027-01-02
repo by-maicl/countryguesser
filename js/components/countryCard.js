@@ -21,7 +21,7 @@ export function showCountryCard(country) {
     countryPopulation.append(icons.population(), country.population);
 
     const countryArea = document.createElement('p');
-    countryArea.append(icons.area(), country.area, ' км²');
+    countryArea.append(icons.area(), country.area, ' км²', country.region);
 
     countryInfo.append(countryCapital, countryPopulation, countryArea)
     card.append(countryFlag, countryName, countryInfo);

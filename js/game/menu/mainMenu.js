@@ -1,6 +1,8 @@
 const mainMenu = document.querySelector('#gameMenu');
 const gameSection = document.querySelector('#game');
-const returnToMenuBtn = document.querySelector('#returnToMenu');
+const gameOverMenu = document.querySelector('#gameOver');
+
+const returnToMenuBtns = document.querySelectorAll('#returnToMenu');
 
 const menuOptions = document.querySelectorAll('.gamemode__option');
 
@@ -18,8 +20,16 @@ export function chooseOption() {
 }
 
 export function returnToMenu() {
-    returnToMenuBtn.addEventListener('click', () => {
-        toggleComponent(mainMenu, true);
-        toggleComponent(gameSection, false);
+    returnToMenuBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            toggleComponent(mainMenu, true);
+            toggleComponent(gameSection, false);
+            toggleComponent(gameOverMenu, false);
+        })
     })
+}
+
+export function gameOver() {
+    toggleComponent(gameSection, false);
+    toggleComponent(gameOverMenu, true);
 }
